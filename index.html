@@ -939,9 +939,6 @@
       <button class="btn btn-outline" style="padding:5px 10px; font-size:0.76rem; border-color:#f59e0b; color:#b45309;" onclick="openPresentModal()">
         🎁 プレゼント <span id="presentBadge" class="notif-badge" style="display:none;">0</span>
       </button>
-      <button class="btn btn-outline" style="padding:5px 10px; font-size:0.76rem; border-color:#8b5cf6; color:#6d28d9; background:#f5f3ff; font-weight:900;" onclick="openTransferModal()" title="セーブデータの書き出し・引き継ぎ">
-        📲 引き継ぎ
-      </button>
       <button id="soundMuteBtn" class="btn btn-outline" style="padding:5px 9px; font-size:0.86rem; border-color:#cbd5e1;" onclick="toggleSoundMute()" title="音量 ON/OFF 切り替え">
         🔊
       </button>
@@ -962,9 +959,17 @@
           <span style="font-size:0.74rem; font-weight:900; color:#bae6fd; letter-spacing:0.04em;">🧬 BIO-LOGICA RESEARCH LAB</span>
           <span id="homeWelcomeText" style="font-size:0.95rem; font-weight:900; color:#ffffff;">ようこそ、研究員さん！</span>
         </div>
-        <button class="btn" style="background:rgba(255,255,255,0.16); border:1.5px solid rgba(255,255,255,0.45); color:white; padding:6px 12px; font-size:0.78rem; backdrop-filter:blur(4px);" onclick="openNewsModal()">
-          📢 おしらせ <span id="newsBadge" class="notif-badge" style="display:none;">新着</span>
-        </button>
+        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap; justify-content:flex-end;">
+          <button class="btn" style="background:rgba(255,255,255,0.16); border:1.5px solid rgba(255,255,255,0.45); color:white; padding:6px 10px; font-size:0.74rem; backdrop-filter:blur(4px);" onclick="openTransferModal()" title="セーブデータの引き継ぎ">
+            📲 引き継ぎ
+          </button>
+          <button class="btn" style="background:rgba(255,255,255,0.16); border:1.5px solid rgba(255,255,255,0.45); color:white; padding:6px 10px; font-size:0.74rem; backdrop-filter:blur(4px);" onclick="logicaForceReload()" title="アプリを最新に更新">
+            🔄 更新
+          </button>
+          <button class="btn" style="background:rgba(255,255,255,0.16); border:1.5px solid rgba(255,255,255,0.45); color:white; padding:6px 12px; font-size:0.78rem; backdrop-filter:blur(4px);" onclick="openNewsModal()">
+            📢 おしらせ <span id="newsBadge" class="notif-badge" style="display:none;">新着</span>
+          </button>
+        </div>
       </div>
 
       <div class="home-buddy-stage">
@@ -2811,6 +2816,17 @@
             復元して再開
           </button>
         </div>
+      </div>
+
+      <!-- 3. アプリ更新 -->
+      <div style="background:#ecfdf5; border:2px solid #6ee7b7; border-radius:12px; padding:12px;">
+        <div style="font-weight:900; font-size:0.92rem; color:#047857; margin-bottom:4px;">3️⃣ アプリを最新に更新（PWA再読み込み）</div>
+        <div style="font-size:0.76rem; color:var(--text-sub); margin-bottom:8px;">
+          現在のセーブを保存したうえで、キャッシュを無視して最新版を再読み込みします。
+        </div>
+        <button class="btn" style="width:100%; padding:10px; font-weight:900; background:#059669; color:#fff;" onclick="logicaForceReload()">
+          🔄 最新版に更新する
+        </button>
       </div>
     </div>
   </div>
@@ -20349,6 +20365,34 @@ function openLabLogicaApp() {
     console.warn('Casino work mode hook error:', e);
   }
 })();
+</script>
+<script>
+window.logicaForceReload = function() {
+  try { if (typeof saveData === 'function') saveData(); } catch(_) {}
+  try {
+    if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
+      navigator.serviceWorker.getRegistrations().then(function(regs) {
+        regs.forEach(function(r) { try { r.update(); } catch(_) {} });
+      }).catch(function(){});
+    }
+    if (window.caches && caches.keys) {
+      caches.keys().then(function(keys) {
+        keys.forEach(function(k) { try { caches.delete(k); } catch(_) {} });
+      }).catch(function(){});
+    }
+  } catch(_) {}
+  setTimeout(function() {
+    try {
+      if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+        var u = new URL(window.location.href);
+        u.searchParams.set('_v', String(Date.now()));
+        window.location.replace(u.toString());
+        return;
+      }
+    } catch(_) {}
+    window.location.reload();
+  }, 120);
+};
 </script>
 </body>
 </html>
