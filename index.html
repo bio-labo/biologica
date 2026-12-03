@@ -3,12 +3,81 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>バイオ・ロジカ (Bio-Logica) Ver 1.0 - 理系微生物育成＆戦略クイズバトル</title>
+<title>バイオ・ロジカ (Bio-Logica) Ver 2.0 - 理系微生物育成＆戦略クイズバトル</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<link rel="icon" type="image/svg+xml" href="icon.svg">
-<link rel="apple-touch-icon" href="icon.svg">
+<link id="appFavicon" rel="icon" type="image/svg+xml" href="icon.svg">
+<link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="icon.svg">
+<link id="appleTouchIconPre" rel="apple-touch-icon-precomposed" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="バイオ・ロジカ">
+<script>
+(function(){
+  try {
+    var c = document.createElement('canvas');
+    c.width = 180; c.height = 180;
+    var ctx = c.getContext('2d');
+    if (!ctx) return;
+    ctx.scale(180 / 512, 180 / 512);
+    var bg = ctx.createLinearGradient(0, 0, 512, 512);
+    bg.addColorStop(0.0, '#0284c7');
+    bg.addColorStop(0.3, '#0ea5e9');
+    bg.addColorStop(0.7, '#0d9488');
+    bg.addColorStop(1.0, '#059669');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, 512, 512);
+    ctx.fillStyle = 'rgba(255,255,255,0.10)';
+    ctx.fillRect(0, 0, 512, 240);
+    ctx.save();
+    ctx.translate(256, 256);
+    ctx.rotate(-35 * Math.PI / 180);
+    ctx.translate(-256, -256);
+    var bars = [
+      [220,130,250,'#f43f5e'],[250,130,292,'#38bdf8'],
+      [195,180,240,'#f43f5e'],[240,180,317,'#38bdf8'],
+      [210,230,256,'#f43f5e'],[256,230,302,'#38bdf8'],
+      [220,280,256,'#38bdf8'],[256,280,292,'#f43f5e'],
+      [195,330,256,'#38bdf8'],[256,330,317,'#f43f5e'],
+      [220,380,256,'#38bdf8'],[256,380,292,'#f43f5e']
+    ];
+    ctx.lineCap = 'round';
+    ctx.lineWidth = 14;
+    for (var i = 0; i < bars.length; i++) {
+      ctx.strokeStyle = bars[i][3];
+      ctx.beginPath();
+      ctx.moveTo(bars[i][0], bars[i][1]);
+      ctx.lineTo(bars[i][2], bars[i][1]);
+      ctx.stroke();
+    }
+    ctx.lineWidth = 26;
+    ctx.strokeStyle = '#f43f5e';
+    ctx.beginPath();
+    ctx.moveTo(292, 110);
+    ctx.bezierCurveTo(330, 180, 330, 220, 256, 256);
+    ctx.bezierCurveTo(182, 292, 182, 340, 220, 402);
+    ctx.stroke();
+    ctx.strokeStyle = '#38bdf8';
+    ctx.beginPath();
+    ctx.moveTo(220, 110);
+    ctx.bezierCurveTo(182, 170, 182, 220, 256, 256);
+    ctx.bezierCurveTo(330, 292, 330, 340, 292, 402);
+    ctx.stroke();
+    ctx.lineWidth = 6;
+    ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+    ctx.stroke();
+    ctx.restore();
+    var pngUrl = c.toDataURL('image/png');
+    var a1 = document.getElementById('appleTouchIcon');
+    var a2 = document.getElementById('appleTouchIconPre');
+    var fv = document.getElementById('appFavicon');
+    if (a1) a1.href = pngUrl;
+    if (a2) a2.href = pngUrl;
+    if (fv) { fv.type = 'image/png'; fv.href = pngUrl; }
+  } catch (e) {}
+})();
+</script>
 <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
 <!-- Firebase App (Compat), Auth (Compat) & Firestore (Compat) -->
 <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
@@ -856,7 +925,7 @@
       <div class="logo-area" style="cursor:pointer;" onclick="switchScreen('home')">
         <div class="logo-icon">🧬</div>
         <div>
-          <div class="logo-title">バイオ・ロジカ <span style="font-size:0.75rem; color:#10b981;">Ver 1.0</span></div>
+          <div class="logo-title">バイオ・ロジカ <span style="font-size:0.75rem; color:#10b981;">Ver 2.0</span></div>
           <div style="font-size:0.72rem; color:var(--text-sub); font-weight:700;">理系微生物＆免疫細胞育成・戦略クイズバトル</div>
         </div>
       </div>
@@ -869,6 +938,9 @@
       </button>
       <button class="btn btn-outline" style="padding:5px 10px; font-size:0.76rem; border-color:#f59e0b; color:#b45309;" onclick="openPresentModal()">
         🎁 プレゼント <span id="presentBadge" class="notif-badge" style="display:none;">0</span>
+      </button>
+      <button class="btn btn-outline" style="padding:5px 10px; font-size:0.76rem; border-color:#8b5cf6; color:#6d28d9; background:#f5f3ff; font-weight:900;" onclick="openTransferModal()" title="セーブデータの書き出し・引き継ぎ">
+        📲 引き継ぎ
       </button>
       <button id="soundMuteBtn" class="btn btn-outline" style="padding:5px 9px; font-size:0.86rem; border-color:#cbd5e1;" onclick="toggleSoundMute()" title="音量 ON/OFF 切り替え">
         🔊
@@ -2964,7 +3036,7 @@
 <div id="welcomeCeremonyModal" class="modal-overlay" style="background:rgba(15, 23, 42, 0.88); z-index:7000;">
   <div class="modal-card" style="max-width:540px; border:4px solid #f59e0b; background:linear-gradient(180deg, #ffffff 0%, #fefce8 100%);">
     <div class="modal-header" style="background:linear-gradient(135deg, #f59e0b, #db2777, #7c3aed);">
-      <span>🎊 バイオ・ロジカ Ver 1.0 新任研究員歓迎セレモニー！</span>
+      <span>🎊 バイオ・ロジカ Ver 2.0 新任研究員歓迎セレモニー！</span>
     </div>
     <div class="modal-body" style="text-align:center; padding:18px;">
       <!-- STEP 1: 名前入力 -->
@@ -6971,15 +7043,33 @@ function copySaveBackupCode() {
   saveData();
   try {
     const code = encodeSaveState(state);
+    const fallbackCopy = () => {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = code;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, 999999);
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) {
+          showToast('📋 引継ぎコードをクリップボードにコピーしました！');
+          alert('📋 セーブデータ引継ぎコードをコピーしました！\n\n移行先の画面でこのコードを貼り付けて「復元して再開」を押してください。');
+          return;
+        }
+      } catch (_) {}
+      prompt('以下の引き継ぎコードをコピーしてください：', code);
+    };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(code).then(() => {
         showToast('📋 引継ぎコードをクリップボードにコピーしました！');
         alert('📋 セーブデータ引継ぎコードをコピーしました！\n\n移行先の画面でこのコードを貼り付けて「復元して再開」を押してください。');
-      }).catch(() => {
-        prompt('以下の引き継ぎコードをコピーしてください：', code);
-      });
+      }).catch(fallbackCopy);
     } else {
-      prompt('以下の引き継ぎコードをコピーしてください：', code);
+      fallbackCopy();
     }
   } catch (e) {
     showToast('⚠️ 引き継ぎコードの生成に失敗しました。');
@@ -18386,9 +18476,9 @@ function renderReceivedBattleInvites(invites) {
     const scanErr = (typeof lastInviteScanError === 'string') ? lastInviteScanError : '';
     if (scanErr) {
       const quotaHint = /resource-exhausted|quota/i.test(scanErr) ? '（Firebaseの1日の無料通信量を使い切った可能性）' : '';
-      statusLine.innerHTML = `📡 待機部屋スキャン: <strong style="color:#dc2626;">🔴 通信エラー (Ver 1.0)</strong> ｜ ${escapeHtml(scanErr)}${quotaHint} <button type="button" class="btn btn-outline" style="padding:1px 6px; font-size:0.65rem; margin-left:6px;" onclick="runCloudDiagnostics(true)">🧪 診断</button>`;
+      statusLine.innerHTML = `📡 待機部屋スキャン: <strong style="color:#dc2626;">🔴 通信エラー (Ver 2.0)</strong> ｜ ${escapeHtml(scanErr)}${quotaHint} <button type="button" class="btn btn-outline" style="padding:1px 6px; font-size:0.65rem; margin-left:6px;" onclick="runCloudDiagnostics(true)">🧪 診断</button>`;
     } else {
-      statusLine.innerHTML = `📡 待機部屋スキャン: <strong style="color:#059669;">🟢 正常 (Ver 1.0)</strong> ｜ あなた: <strong>${escapeHtml(myCode)}</strong> ｜ 待機部屋: <strong style="color:#db2777;">${validList.length}件</strong> <button type="button" class="btn btn-outline" style="padding:1px 6px; font-size:0.65rem; margin-left:6px;" onclick="runCloudDiagnostics(true)">🧪 診断</button>`;
+      statusLine.innerHTML = `📡 待機部屋スキャン: <strong style="color:#059669;">🟢 正常 (Ver 2.0)</strong> ｜ あなた: <strong>${escapeHtml(myCode)}</strong> ｜ 待機部屋: <strong style="color:#db2777;">${validList.length}件</strong> <button type="button" class="btn btn-outline" style="padding:1px 6px; font-size:0.65rem; margin-left:6px;" onclick="runCloudDiagnostics(true)">🧪 診断</button>`;
     }
   }
 
